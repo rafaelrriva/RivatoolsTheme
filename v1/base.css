@@ -39,7 +39,7 @@ input.projname:hover{border-color:var(--line2)} input.projname:focus{border-colo
 .tab:not([aria-current]):hover{color:var(--fg);background:var(--s2);transform:none}
 
 /* ---------- botão brilhante (Exportar) ---------- */
-.shine{position:relative;overflow:hidden;border:0;padding:12px 22px;font-weight:800;font-size:14px;color:var(--accent-fg);background:var(--grad);box-shadow:var(--glow)}
+.shine{justify-self:end;position:relative;overflow:hidden;border:0;padding:12px 22px;font-weight:800;font-size:14px;color:var(--accent-fg);background:var(--grad);box-shadow:var(--glow)}
 .shine::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:sweep 3.6s var(--ease) infinite}
 .shine:hover{transform:none;box-shadow:0 0 0 1px var(--accent-2),0 14px 44px rgba(var(--accent-rgb),.5),0 0 80px rgba(var(--accent-b-rgb),.3)}
 .shine:disabled{background:var(--s3);color:var(--muted);box-shadow:none}.shine:disabled::after{display:none}

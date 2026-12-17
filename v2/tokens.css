@@ -1,0 +1,40 @@
+/* RivatoolsTheme v2 — tokens
+   Referência: ttm.supply (Poppins, quase-preto + creme, chips pastel com texto escuro, cantos suaves, caixas com borda fina).
+   Paleta Adobe: #6531DE roxo · #71E89B menta · #F2D7C3 creme · #3B374C ardósia · #2B342B verde-escuro. */
+:root{
+  color-scheme:dark;
+
+  /* paleta base */
+  --p-purple:#6531DE; --p-mint:#71E89B; --p-cream:#F2D7C3; --p-slate:#3B374C; --p-moss:#2B342B;
+
+  /* superfícies (derivadas do verde-escuro e da ardósia) */
+  --bg:#171a17; --s1:#2B342B; --s2:#333d33; --s3:#3B374C;
+  --line:rgba(242,215,195,.10); --line2:rgba(242,215,195,.18); --line3:rgba(242,215,195,.32);
+
+  /* texto em creme */
+  --fg:#F2D7C3; --muted:#bfae9e; --dim:#8a7d72;
+
+  /* cor principal: roxo; secundária: menta (CTA) */
+  --accent:#6531DE; --accent-2:#7d4ff0; --accent-rgb:101,49,222; --accent-fg:#F2D7C3;
+  --accent-b:#71E89B; --accent-b-2:#8ff0b0; --accent-b-rgb:113,232,155; --accent-b-fg:#171a17;
+  --grad:linear-gradient(110deg,var(--accent),#8a5cff 55%,var(--accent-b));
+  --grad-h:linear-gradient(90deg,var(--accent),var(--accent-b));
+
+  /* pastéis estilo TTM (fundo claro + texto escuro) */
+  --chip-lavender:#cdb8ff; --chip-mint:#a9f0c4; --chip-butter:#f4c95d; --chip-cream:#F2D7C3; --chip-ink:#1b1d1b;
+
+  /* paleta de apoio (itens, status) */
+  --green:#71E89B; --lilac:#cdb8ff; --pink:#f7bdf8; --orange:#ff8709; --blue:#5ad8ff; --yellow:#f4c95d; --red:#ff6b6b;
+  --ok:var(--green); --warn:var(--orange); --err:var(--red);
+
+  /* brilhos (mais contidos que no v1) */
+  --glow:0 0 0 1px rgba(var(--accent-rgb),.55),0 12px 34px rgba(var(--accent-rgb),.35);
+  --glow-sm:0 8px 24px rgba(var(--accent-rgb),.28);
+  --wash:rgba(var(--accent-rgb),.10);
+
+  /* forma: cantos suaves, não pílula */
+  --r:14px; --r2:10px; --r3:6px; --r-btn:8px;
+  --font:"Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}

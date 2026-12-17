@@ -25,3 +25,8 @@ Regras:
 
 ## Publicar
 Settings → Pages → Branch `main` / root. O repositório precisa ser público (ou ter plano com Pages privado).
+
+## v2 (em avaliação)
+Estilo inspirado no ttm.supply (Poppins, quase-preto + seções creme, chips pastel com texto escuro, cantos suaves) com a paleta
+`#6531DE · #71E89B · #F2D7C3 · #3B374C · #2B342B`. Prévia com editor de tokens ao vivo: `preview-v2.html`.
+As ferramentas continuam no `v1/` até o v2 ser aprovado; para migrar, basta trocar `v1` por `v2` no `<link>`.
