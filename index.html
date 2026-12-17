@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RivatoolsTheme — demo</title>
+<link rel="stylesheet" href="v1/theme.css">
+<style>
+  .demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;max-width:1200px;margin:0 auto}
+  .sw{display:flex;gap:8px;flex-wrap:wrap}.sw i{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark"></span><h1>RivatoolsTheme</h1><span class="slash">/</span><input class="projname" value="demo v1"></div>
+  <nav class="tabs"><button class="tab" aria-current="page">Componentes</button><button class="tab">Tokens</button><button class="tab">Uso</button></nav>
+  <button class="shine"><span>Exportar</span></button>
+</header>
+
+<main class="view demo">
+  <section class="card">
+    <h2>Cores</h2>
+    <div class="sw">
+      <i style="background:var(--violet)" title="--violet"></i><i style="background:var(--violet-2)" title="--violet-2"></i>
+      <i style="background:var(--sky)" title="--sky"></i><i style="background:var(--sky-2)" title="--sky-2"></i>
+      <i style="background:var(--grad)" title="--grad"></i>
+      <i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i>
+      <i style="background:var(--green)"></i><i style="background:var(--orange)"></i><i style="background:var(--red)"></i><i style="background:var(--yellow)"></i>
+    </div>
+    <p class="hint">Principal <code>--accent</code> (roxo) · secundária <code>--accent-b</code> (azul-claro) · <code>--green/--orange/--red</code> só para status.</p>
+  </section>
+
+  <section class="card">
+    <h2>Botões</h2>
+    <div class="row"><button class="primary">Primário</button><button class="secondary">Secundário</button><button>Padrão</button><button class="ghost">Ghost</button><button disabled>Desativado</button></div>
+    <div class="row"><button class="seg" aria-pressed="true">9:16</button><button class="seg">1:1</button><button class="seg">16:9</button><span class="tsep"></span><button class="seg ib">＋</button></div>
+    <div class="row"><span class="tag">tag</span><span class="tag accent">accent</span><span class="tag ok">ok</span><span class="tag warn">warn</span><span class="kbd">⌘K</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Campos</h2>
+    <div class="fields">
+      <div class="f"><label>Título</label><input type="text" value="Novo estudo aponta…"></div>
+      <div class="f"><label>Fonte</label><select><option>NEJM</option><option>Lancet</option></select></div>
+      <div class="f full"><label>Texto</label><textarea rows="3">Texto livre.</textarea></div>
+      <div class="f"><label>Cor</label><input type="color" value="#9d5cff"></div>
+      <div class="f"><label>Tamanho <output>42</output></label><input type="range" value="42"></div>
+    </div>
+    <label class="check"><input type="checkbox" checked> Opção marcada</label>
+    <p class="status ok">Pronto para exportar.</p>
+    <p class="status err">Arquivo inválido.</p>
+  </section>
+
+  <section class="card">
+    <h2>Upload e progresso</h2>
+    <div class="drop slim"><span class="dropicon"></span><strong>Solte o vídeo aqui</strong><span>ou clique para escolher</span></div>
+    <div class="bar"><i style="width:62%"></i></div>
+    <p class="hint busy">Processando…</p>
+    <details class="capsec" open><summary>Seção recolhível</summary><p class="quote">Citação ou dica dentro de uma seção.</p></details>
+  </section>
+</main>
+
+<div class="toast" data-kind="ok">Tema carregado</div>
+</body>
+</html>

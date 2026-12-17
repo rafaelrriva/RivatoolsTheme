@@ -1,0 +1,39 @@
+/* RivatoolsTheme v1 — tokens
+   Base visual do CorteCut, com a cor principal trocada de verde para roxo + azul-claro.
+   Uso: <link rel="stylesheet" href="https://rafaelrriva.github.io/RivatoolsTheme/v1/theme.css">
+   As ferramentas devem usar SEMPRE as variáveis daqui (nunca hex direto) para que uma troca de tema aqui
+   se propague para todas. */
+:root{
+  color-scheme:dark;
+
+  /* superfícies e linhas */
+  --bg:#0e0f14; --s1:#15161d; --s2:#1c1d26; --s3:#262734;
+  --line:rgba(236,236,255,.09); --line2:rgba(236,236,255,.16); --line3:rgba(236,236,255,.3);
+
+  /* texto */
+  --fg:#f1efff; --muted:#a5a3bd; --dim:#6c6a85;
+
+  /* cor principal: roxo; secundária: azul-claro */
+  --violet:#9d5cff; --violet-2:#b388ff; --violet-rgb:157,92,255;
+  --sky:#5ad8ff;    --sky-2:#8ee6ff;    --sky-rgb:90,216,255;
+
+  --accent:var(--violet); --accent-2:var(--violet-2); --accent-rgb:var(--violet-rgb); --accent-fg:#0e0f14;
+  --accent-b:var(--sky);  --accent-b-rgb:var(--sky-rgb);
+  --grad:linear-gradient(110deg,var(--violet),var(--violet-2) 45%,var(--sky));
+  --grad-h:linear-gradient(90deg,var(--violet),var(--sky));
+
+  /* paleta de apoio (itens, tags, semântica) */
+  --green:#0ae448; --lilac:#9d95ff; --pink:#f7bdf8; --orange:#ff8709; --blue:#00bae2; --yellow:#ffe066; --red:#ff6b6b;
+  --ok:var(--green); --warn:var(--orange); --err:var(--red);
+
+  /* brilhos prontos */
+  --glow:0 0 0 1px rgba(var(--accent-rgb),.5),0 10px 34px rgba(var(--accent-rgb),.35),0 0 60px rgba(var(--accent-b-rgb),.18);
+  --glow-sm:0 8px 28px rgba(var(--accent-rgb),.28);
+  --wash:rgba(var(--accent-rgb),.07);
+
+  /* forma */
+  --r:22px; --r2:14px; --r3:10px;
+  --font:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
