@@ -25,6 +25,8 @@
   /* painel de tokens */
   .tokens{position:sticky;top:14px;display:flex;flex-direction:column;gap:12px;padding:16px}
   .tokens h3{font-size:14px}
+  .tokens details.capsec{gap:6px}.tokens details.capsec>summary{font-size:12px}
+  .hoverdemo{display:flex;gap:8px;flex-wrap:wrap}.hoverdemo button{pointer-events:none}
   .tk{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:center;font-size:12px}
   .tk input[type=color]{width:46px;height:30px;padding:2px}
   .tokens textarea{font:11px/1.4 var(--mono);min-height:120px}
@@ -68,6 +70,8 @@
   <section class="card">
     <h2>Botões</h2>
     <div class="row"><button class="primary">Primário</button><button class="secondary">Secundário</button><button class="pastel">Pastel</button><button>Padrão</button><button class="ghost">Ghost</button><button disabled>Off</button></div>
+    <p class="hint">Estado de hover (fixo, para comparar):</p>
+    <div class="hoverdemo"><button class="primary hover">Primário</button><button class="secondary hover">Secundário</button><button class="pastel hover">Pastel</button><button class="hover">Padrão</button></div>
     <div class="row"><button class="seg" aria-pressed="true">9:16</button><button class="seg">1:1</button><button class="seg">16:9</button><span class="tsep"></span><button class="seg ib">＋</button></div>
     <div class="row"><span class="tag">tag</span><span class="tag accent">accent</span><span class="tag mint">mint</span><span class="tag butter">butter</span><span class="tag ok">ok</span><span class="tag warn">warn</span><span class="kbd">⌘K</span></div>
   </section>
@@ -109,18 +113,52 @@
 <aside class="card tokens">
   <h3>Ajustar ao vivo</h3>
   <p class="hint">Mude e veja na hora. Depois, copie os tokens para o <code>v2/tokens.css</code>.</p>
+  <details class="capsec" open><summary>Superfícies e texto</summary>
   <div class="tk"><span>Fundo (--bg)</span><input type="color" data-var="--bg" value="#171a17"></div>
   <div class="tk"><span>Superfície (--s1)</span><input type="color" data-var="--s1" value="#2B342B"></div>
   <div class="tk"><span>Superfície 2 (--s2)</span><input type="color" data-var="--s2" value="#333d33"></div>
   <div class="tk"><span>Hover (--s3)</span><input type="color" data-var="--s3" value="#3B374C"></div>
   <div class="tk"><span>Texto (--fg)</span><input type="color" data-var="--fg" value="#F2D7C3"></div>
+  <div class="tk"><span>Texto secundário (--muted)</span><input type="color" data-var="--muted" value="#bfae9e"></div>
+  <div class="tk"><span>Bordas (--line2)</span><input type="color" data-var="--line2" data-alpha=".18" value="#F2D7C3"></div>
+  </details>
+  <details class="capsec" open><summary>Cores principais</summary>
   <div class="tk"><span>Principal (--accent)</span><input type="color" data-var="--accent" data-rgb="--accent-rgb" value="#6531DE"></div>
   <div class="tk"><span>Secundária (--accent-b)</span><input type="color" data-var="--accent-b" data-rgb="--accent-b-rgb" value="#71E89B"></div>
   <div class="tk"><span>Chip lavanda</span><input type="color" data-var="--chip-lavender" value="#cdb8ff"></div>
   <div class="tk"><span>Chip menta</span><input type="color" data-var="--chip-mint" value="#a9f0c4"></div>
   <div class="tk"><span>Chip amarelo</span><input type="color" data-var="--chip-butter" value="#f4c95d"></div>
+  <div class="tk"><span>Texto sobre chips (--chip-ink)</span><input type="color" data-var="--chip-ink" value="#1b1d1b"></div>
+  </details>
+  <details class="capsec" open><summary>Botão primário</summary>
+  <div class="tk"><span>Fundo</span><input type="color" data-var="--primary-bg" value="#6531DE"></div>
+  <div class="tk"><span>Texto</span><input type="color" data-var="--primary-fg" value="#F2D7C3"></div>
+  <div class="tk"><span>Fundo no hover</span><input type="color" data-var="--primary-hover-bg" value="#7d4ff0"></div>
+  <div class="tk"><span>Texto no hover</span><input type="color" data-var="--primary-hover-fg" value="#ffffff"></div>
+  </details>
+  <details class="capsec" open><summary>Botão secundário</summary>
+  <div class="tk"><span>Fundo</span><input type="color" data-var="--secondary-bg" value="#71E89B"></div>
+  <div class="tk"><span>Texto</span><input type="color" data-var="--secondary-fg" value="#171a17"></div>
+  <div class="tk"><span>Fundo no hover</span><input type="color" data-var="--secondary-hover-bg" value="#8ff0b0"></div>
+  <div class="tk"><span>Texto no hover</span><input type="color" data-var="--secondary-hover-fg" value="#0b120d"></div>
+  </details>
+  <details class="capsec"><summary>Botão pastel</summary>
+  <div class="tk"><span>Fundo</span><input type="color" data-var="--pastel-bg" value="#cdb8ff"></div>
+  <div class="tk"><span>Texto</span><input type="color" data-var="--pastel-fg" value="#1b1d1b"></div>
+  <div class="tk"><span>Fundo no hover</span><input type="color" data-var="--pastel-hover-bg" value="#dccbff"></div>
+  <div class="tk"><span>Texto no hover</span><input type="color" data-var="--pastel-hover-fg" value="#1b1d1b"></div>
+  </details>
+  <details class="capsec"><summary>Botão padrão / ghost</summary>
+  <div class="tk"><span>Fundo</span><input type="color" data-var="--btn-bg" value="#333d33"></div>
+  <div class="tk"><span>Texto</span><input type="color" data-var="--btn-fg" value="#F2D7C3"></div>
+  <div class="tk"><span>Fundo no hover</span><input type="color" data-var="--btn-hover-bg" value="#3B374C"></div>
+  <div class="tk"><span>Texto no hover</span><input type="color" data-var="--btn-hover-fg" value="#F2D7C3"></div>
+  <div class="tk"><span>Borda no hover</span><input type="color" data-var="--btn-hover-line" value="#F2D7C3"></div>
+  </details>
+  <details class="capsec"><summary>Forma</summary>
   <div class="f"><label>Raio dos botões <output id="ro">8</output>px</label><input type="range" id="radius" min="0" max="30" value="8"></div>
   <div class="f"><label>Raio dos cards <output id="ro2">14</output>px</label><input type="range" id="radius2" min="0" max="34" value="14"></div>
+  </details>
   <textarea id="out" readonly></textarea>
   <button class="secondary" id="copy">Copiar tokens</button>
 </aside>
@@ -131,12 +169,13 @@
 <script>
 const root=document.documentElement, out=document.getElementById('out');
 const hexToRgb=h=>{const n=parseInt(h.slice(1),16);return `${n>>16&255},${n>>8&255},${n&255}`};
+const val=i=>i.dataset.alpha?`rgba(${hexToRgb(i.value)},${i.dataset.alpha})`:i.value;
 function dump(){
-  const vars={};document.querySelectorAll('[data-var]').forEach(i=>{vars[i.dataset.var]=i.value;if(i.dataset.rgb)vars[i.dataset.rgb]=hexToRgb(i.value)});
+  const vars={};document.querySelectorAll('[data-var]').forEach(i=>{vars[i.dataset.var]=val(i);if(i.dataset.rgb)vars[i.dataset.rgb]=hexToRgb(i.value)});
   vars['--r-btn']=document.getElementById('radius').value+'px';vars['--r']=document.getElementById('radius2').value+'px';
   out.value=':root{\n'+Object.entries(vars).map(([k,v])=>`  ${k}:${v};`).join('\n')+'\n}';
 }
-document.querySelectorAll('[data-var]').forEach(i=>i.addEventListener('input',()=>{root.style.setProperty(i.dataset.var,i.value);if(i.dataset.rgb)root.style.setProperty(i.dataset.rgb,hexToRgb(i.value));dump()}));
+document.querySelectorAll('[data-var]').forEach(i=>i.addEventListener('input',()=>{root.style.setProperty(i.dataset.var,val(i));if(i.dataset.rgb)root.style.setProperty(i.dataset.rgb,hexToRgb(i.value));dump()}));
 document.getElementById('radius').addEventListener('input',e=>{root.style.setProperty('--r-btn',e.target.value+'px');document.getElementById('ro').textContent=e.target.value;dump()});
 document.getElementById('radius2').addEventListener('input',e=>{root.style.setProperty('--r',e.target.value+'px');root.style.setProperty('--r2',Math.round(e.target.value*.7)+'px');document.getElementById('ro2').textContent=e.target.value;dump()});
 document.getElementById('copy').addEventListener('click',()=>{navigator.clipboard?.writeText(out.value).then(()=>{const t=document.getElementById('toast');t.hidden=false;setTimeout(()=>t.hidden=true,1500)}).catch(()=>{out.select()})});

@@ -20,6 +20,12 @@
   --grad:linear-gradient(110deg,var(--accent),#8a5cff 55%,var(--accent-b));
   --grad-h:linear-gradient(90deg,var(--accent),var(--accent-b));
 
+  /* botões: texto e hover, separados para dar leitura em qualquer combinação */
+  --btn-bg:var(--s2); --btn-fg:var(--fg); --btn-hover-bg:var(--s3); --btn-hover-fg:var(--fg); --btn-hover-line:var(--fg);
+  --primary-bg:var(--accent); --primary-fg:#F2D7C3; --primary-hover-bg:#7d4ff0; --primary-hover-fg:#ffffff;
+  --secondary-bg:var(--accent-b); --secondary-fg:#171a17; --secondary-hover-bg:#8ff0b0; --secondary-hover-fg:#0b120d;
+  --pastel-bg:var(--chip-lavender); --pastel-fg:#1b1d1b; --pastel-hover-bg:#dccbff; --pastel-hover-fg:#1b1d1b;
+
   /* pastéis estilo TTM (fundo claro + texto escuro) */
   --chip-lavender:#cdb8ff; --chip-mint:#a9f0c4; --chip-butter:#f4c95d; --chip-cream:#F2D7C3; --chip-ink:#1b1d1b;
 
