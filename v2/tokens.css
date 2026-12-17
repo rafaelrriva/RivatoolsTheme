@@ -35,6 +35,12 @@
   --line2:color-mix(in srgb,var(--line-base) 18%,transparent);
   --line3:color-mix(in srgb,var(--line-base) 32%,transparent);
   --wash:color-mix(in srgb,var(--accent) 12%,transparent);
+  /* roxo brilhante para contornos e realces (principal clareado com o branco) */
+  --accent-bright:color-mix(in srgb,var(--accent) 62%,var(--pal-3));
+  --line-accent:color-mix(in srgb,var(--accent-bright) 70%,transparent);
+  /* fundo da página: degradê de verde (secundária) */
+  --bg-glow-1:color-mix(in srgb,var(--accent-b) 16%,transparent);
+  --bg-glow-2:color-mix(in srgb,var(--accent-b) 7%,transparent);
   --accent-2:var(--primary-hover-bg); --accent-fg:var(--pal-5); --accent-b-fg:var(--secondary-fg);
   --grad:linear-gradient(110deg,var(--accent),var(--accent-b));
   --grad-h:linear-gradient(90deg,var(--accent),var(--accent-b));

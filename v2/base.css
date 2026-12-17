@@ -6,7 +6,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--fg);font:14.5px/1.55 var(--font);padding:0 clamp(12px,2.2vw,28px) 28px;overflow-x:clip;
-  background-image:radial-gradient(900px 420px at 85% -10%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 60%);
+  background-image:radial-gradient(1100px 520px at 85% -12%,var(--bg-glow-1),transparent 62%),radial-gradient(900px 480px at -10% 112%,var(--bg-glow-2),transparent 60%),linear-gradient(180deg,transparent 40%,var(--bg-glow-2));
   background-attachment:fixed}
 h1{font-size:clamp(18px,1.6vw,22px);font-weight:700;margin:0;letter-spacing:-.02em}
 .display{font-size:clamp(40px,7vw,96px);font-weight:800;line-height:.92;letter-spacing:-.03em;text-transform:uppercase;margin:0}
@@ -104,7 +104,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
   background:radial-gradient(400px 200px at 50% 40%,var(--wash),transparent),var(--bg);cursor:pointer;text-align:center;padding:24px;transition:border-color .2s,background .2s}
 .drop strong{font-size:20px;letter-spacing:-.02em}
 .drop span{color:var(--muted);font-size:13px;max-width:380px}
-.drop:hover,.drop.over{border-color:var(--accent)}
+.drop:hover,.drop.over{border-color:var(--accent-bright)}
 .drop.over{background:var(--wash)}
 .drop.slim{min-height:0;padding:18px;gap:4px}
 .dropicon{width:54px;height:54px;border-radius:18px;background:var(--accent);position:relative;margin-bottom:6px;box-shadow:0 10px 40px color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -183,3 +183,6 @@ button.hover,.btn.hover{border-color:var(--btn-hover-line);background:var(--btn-
 button.primary.hover{background:var(--primary-hover-bg);border-color:var(--primary-hover-bg);color:var(--primary-hover-fg)}
 button.secondary.hover{background:var(--secondary-hover-bg);border-color:var(--secondary-hover-bg);color:var(--secondary-hover-fg)}
 button.pastel.hover{background:var(--pastel-hover-bg);border-color:var(--pastel-hover-bg);color:var(--pastel-hover-fg)}
+
+/* contorno de destaque (seleção, card ativo) */
+.is-selected,.card.active,[aria-selected="true"].card{border-color:var(--line-accent);box-shadow:0 0 0 1px var(--line-accent)}
