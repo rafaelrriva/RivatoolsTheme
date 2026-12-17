@@ -27,6 +27,7 @@ Regras:
 Settings → Pages → Branch `main` / root. O repositório precisa ser público (ou ter plano com Pages privado).
 
 ## v2 (em avaliação)
-Estilo inspirado no ttm.supply (Poppins, quase-preto + seções creme, chips pastel com texto escuro, cantos suaves) com a paleta
-`#6531DE · #71E89B · #F2D7C3 · #3B374C · #2B342B`. Prévia com editor de tokens ao vivo: `preview-v2.html`.
-As ferramentas continuam no `v1/` até o v2 ser aprovado; para migrar, basta trocar `v1` por `v2` no `<link>`.
+Paleta fechada de 5 cores — todo elemento aponta para uma delas:
+`--pal-1 #693CDE principal · --pal-2 #74E883 secundária · --pal-3 #F4F4FF branco · --pal-4 #3A364C roxo escuro · --pal-5 #080808 preto`.
+Trocar um `--pal-N` muda tudo que está ligado a ele; trocar o token do elemento (ex.: `--primary-bg:var(--pal-2)`) muda qual cor ele usa.
+Editor: `preview-v2.html`. As ferramentas continuam no `v1/` até o v2 ser aprovado.

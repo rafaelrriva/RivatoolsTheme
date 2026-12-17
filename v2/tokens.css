@@ -1,44 +1,56 @@
 /* RivatoolsTheme v2 — tokens
-   Referência: ttm.supply (Poppins, quase-preto + creme, chips pastel com texto escuro, cantos suaves, caixas com borda fina).
-   Paleta Adobe: #6531DE roxo · #71E89B menta · #F2D7C3 creme · #3B374C ardósia · #2B342B verde-escuro. */
+   Paleta fechada: todos os elementos apontam para uma das cores da paleta (--pal-N).
+   Para mudar uma cor em todas as ferramentas, altere só o --pal-N; para mudar QUAL cor um elemento usa,
+   altere o token do elemento (ex.: --primary-bg: var(--pal-2)). Prévia/editor: preview-v2.html */
 :root{
   color-scheme:dark;
 
-  /* paleta base */
-  --p-purple:#6531DE; --p-mint:#71E89B; --p-cream:#F2D7C3; --p-slate:#3B374C; --p-moss:#2B342B;
+  /* ---------- paleta ---------- */
+  --pal-1:#693CDE;  /* principal */
+  --pal-2:#74E883;  /* secundária */
+  --pal-3:#F4F4FF;  /* branco */
+  --pal-4:#3A364C;  /* roxo escuro */
+  --pal-5:#080808;  /* preto */
 
-  /* superfícies (derivadas do verde-escuro e da ardósia) */
-  --bg:#171a17; --s1:#2B342B; --s2:#333d33; --s3:#3B374C;
-  --line:rgba(242,215,195,.10); --line2:rgba(242,215,195,.18); --line3:rgba(242,215,195,.32);
+  /* ---------- elementos → paleta ---------- */
+  --bg:var(--pal-5);          --fg:var(--pal-3);
+  --s1:var(--pal-4);          --s2:var(--pal-5);          --s3:var(--pal-4);
+  --line-base:var(--pal-3);
+  --accent:var(--pal-1);      --accent-b:var(--pal-2);
 
-  /* texto em creme */
-  --fg:#F2D7C3; --muted:#bfae9e; --dim:#8a7d72;
+  --primary-bg:var(--pal-1);   --primary-fg:var(--pal-3);   --primary-hover-bg:var(--pal-3);   --primary-hover-fg:var(--pal-1);
+  --secondary-bg:var(--pal-2); --secondary-fg:var(--pal-5); --secondary-hover-bg:var(--pal-3); --secondary-hover-fg:var(--pal-5);
+  --btn-bg:var(--pal-4);       --btn-fg:var(--pal-3);       --btn-hover-bg:var(--pal-3);       --btn-hover-fg:var(--pal-5);
 
-  /* cor principal: roxo; secundária: menta (CTA) */
-  --accent:#6531DE; --accent-2:#7d4ff0; --accent-rgb:101,49,222; --accent-fg:#F2D7C3;
-  --accent-b:#71E89B; --accent-b-2:#8ff0b0; --accent-b-rgb:113,232,155; --accent-b-fg:#171a17;
-  --grad:linear-gradient(110deg,var(--accent),#8a5cff 55%,var(--accent-b));
+  --tab-on-bg:var(--pal-2);   --tab-on-fg:var(--pal-5);
+  --field-bg:var(--pal-5);    --field-fg:var(--pal-3);    --focus:var(--pal-2);
+  --tag-bg:var(--pal-1);      --tag-fg:var(--pal-3);
+  --toast-bg:var(--pal-3);    --toast-fg:var(--pal-5);
+  --light-bg:var(--pal-3);    --light-fg:var(--pal-5);
+
+  /* ---------- derivados (só transparências das cores acima) ---------- */
+  --muted:color-mix(in srgb,var(--fg) 64%,transparent);
+  --dim:color-mix(in srgb,var(--fg) 42%,transparent);
+  --line:color-mix(in srgb,var(--line-base) 10%,transparent);
+  --line2:color-mix(in srgb,var(--line-base) 18%,transparent);
+  --line3:color-mix(in srgb,var(--line-base) 32%,transparent);
+  --wash:color-mix(in srgb,var(--accent) 12%,transparent);
+  --accent-2:var(--primary-hover-bg); --accent-fg:var(--primary-fg); --accent-b-fg:var(--secondary-fg);
+  --grad:linear-gradient(110deg,var(--accent),var(--accent-b));
   --grad-h:linear-gradient(90deg,var(--accent),var(--accent-b));
+  --glow:0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent),0 12px 34px color-mix(in srgb,var(--accent) 35%,transparent);
+  --glow-sm:0 8px 24px color-mix(in srgb,var(--accent) 28%,transparent);
 
-  /* botões: texto e hover, separados para dar leitura em qualquer combinação */
-  --btn-bg:var(--s2); --btn-fg:var(--fg); --btn-hover-bg:var(--s3); --btn-hover-fg:var(--fg); --btn-hover-line:var(--fg);
-  --primary-bg:var(--accent); --primary-fg:#F2D7C3; --primary-hover-bg:#7d4ff0; --primary-hover-fg:#ffffff;
-  --secondary-bg:var(--accent-b); --secondary-fg:#171a17; --secondary-hover-bg:#8ff0b0; --secondary-hover-fg:#0b120d;
-  --pastel-bg:var(--chip-lavender); --pastel-fg:#1b1d1b; --pastel-hover-bg:#dccbff; --pastel-hover-fg:#1b1d1b;
+  /* status: usam a paleta também */
+  --green:var(--pal-2); --ok:var(--pal-2); --warn:var(--pal-3); --err:var(--pal-3);
+  --orange:var(--pal-3); --red:var(--pal-3); --yellow:var(--pal-2); --pink:var(--pal-1); --lilac:var(--pal-1); --blue:var(--pal-2);
 
-  /* pastéis estilo TTM (fundo claro + texto escuro) */
-  --chip-lavender:#cdb8ff; --chip-mint:#a9f0c4; --chip-butter:#f4c95d; --chip-cream:#F2D7C3; --chip-ink:#1b1d1b;
+  /* nomes antigos (compatibilidade com o v2 inicial) */
+  --chip-lavender:var(--tag-bg); --chip-mint:var(--tab-on-bg); --chip-butter:var(--accent-b); --chip-cream:var(--toast-bg); --chip-ink:var(--tag-fg);
+  --pastel-bg:var(--tag-bg); --pastel-fg:var(--tag-fg); --pastel-hover-bg:var(--primary-hover-bg); --pastel-hover-fg:var(--primary-hover-fg);
+  --btn-hover-line:var(--btn-hover-bg);
 
-  /* paleta de apoio (itens, status) */
-  --green:#71E89B; --lilac:#cdb8ff; --pink:#f7bdf8; --orange:#ff8709; --blue:#5ad8ff; --yellow:#f4c95d; --red:#ff6b6b;
-  --ok:var(--green); --warn:var(--orange); --err:var(--red);
-
-  /* brilhos (mais contidos que no v1) */
-  --glow:0 0 0 1px rgba(var(--accent-rgb),.55),0 12px 34px rgba(var(--accent-rgb),.35);
-  --glow-sm:0 8px 24px rgba(var(--accent-rgb),.28);
-  --wash:rgba(var(--accent-rgb),.10);
-
-  /* forma: cantos suaves, não pílula */
+  /* forma */
   --r:14px; --r2:10px; --r3:6px; --r-btn:8px;
   --font:"Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;

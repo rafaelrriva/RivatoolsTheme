@@ -4,183 +4,193 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RivatoolsTheme v2 — prévia</title>
-<meta name="claude:search" content="Prévia do tema CSS v2 das ferramentas Rivatools, inspirado no ttm.supply: Poppins, fundo quase preto com seções creme, chips pastel, roxo e menta. Página de demonstração de componentes (botões, abas, campos, cards, modal) com painel para ajustar cores e raio ao vivo e copiar os tokens.">
+<meta name="claude:search" content="Editor do tema CSS v2 das ferramentas Rivatools com paleta fechada de cinco cores (roxo, verde, branco, roxo escuro e preto). Lista de elementos da interface, cada um com amostras ao lado para escolher qual cor da paleta usa em fundo, texto e hover; dá para editar e adicionar cores à paleta e copiar os tokens CSS.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="v2/tokens.css">
 <link rel="stylesheet" href="v2/base.css">
 <style>
-  .wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
-  @media (max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}}
-  .demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
-  .hero{grid-column:1/-1;padding:clamp(22px,4vw,48px);position:relative;overflow:hidden}
-  .hero .display{position:relative;z-index:1}
-  .orbit{position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;border:1px solid var(--line2);pointer-events:none}
-  .orbit::before,.orbit::after{content:"";position:absolute;inset:70px;border-radius:50%;border:1px solid var(--line)}
-  .orbit::after{inset:150px}
-  .blob{position:absolute;width:120px;height:120px;border-radius:50%;filter:blur(2px);opacity:.9;pointer-events:none}
-  .sw{display:flex;gap:8px;flex-wrap:wrap}.sw i{width:42px;height:42px;border-radius:var(--r3);border:1px solid var(--line2)}
-  .ratios{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r-btn);overflow:hidden}
-  .ratios span{padding:7px 12px;font-size:12px;color:var(--muted);border-right:1px solid var(--line2)}
-  .ratios span:last-child{border-right:0}.ratios span.on{background:var(--chip-lavender);color:var(--chip-ink);font-weight:600}
-  /* painel de tokens */
-  .tokens{position:sticky;top:14px;display:flex;flex-direction:column;gap:12px;padding:16px}
-  .tokens h3{font-size:14px}
-  .tokens details.capsec{gap:6px}.tokens details.capsec>summary{font-size:12px}
-  .hoverdemo{display:flex;gap:8px;flex-wrap:wrap}.hoverdemo button{pointer-events:none}
-  .tk{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:center;font-size:12px}
-  .tk input[type=color]{width:46px;height:30px;padding:2px}
-  .tokens textarea{font:11px/1.4 var(--mono);min-height:120px}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .steps b{display:block;margin:8px 0 2px;font-size:13px}.steps span{font-size:12px}
+  .layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start}
+  @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+  .pal{position:sticky;top:76px;display:flex;flex-direction:column;gap:10px;padding:16px}
+  .pal h3,.list h3{font-size:14px}
+  .pc{display:grid;grid-template-columns:40px minmax(0,1fr) 28px;gap:8px;align-items:center}
+  .pc input[type=color]{width:40px;height:34px;padding:2px}
+  .pc input[type=text]{padding:7px 9px;font-size:13px}
+  .pc .x{width:28px;height:28px;font-size:15px}
+  .pc .hex{grid-column:2;font:11px var(--mono);color:var(--muted);margin-top:-6px}
+  .list{display:flex;flex-direction:column;gap:10px}
+  .el{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center;padding:14px 16px}
+  @media (max-width:640px){.el{grid-template-columns:minmax(0,1fr)}}
+  .el>div>b{font-size:13px;display:block;margin-bottom:8px}
+  .demo{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .props{display:flex;flex-direction:column;gap:7px}
+  .prop{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center;font-size:12px;color:var(--muted)}
+  .sws{display:flex;gap:5px;flex-wrap:wrap}
+  .sw{width:24px;height:24px;padding:0;border-radius:6px;border:1px solid var(--line3);cursor:pointer;transform:none!important}
+  .sw:hover{border-color:var(--fg)}
+  .sw[aria-pressed="true"]{outline:2px solid var(--fg);outline-offset:2px}
+  .mini-card{width:120px;height:56px;border-radius:var(--r2);background:var(--s1);border:1px solid var(--line2);display:grid;place-items:center;font-size:12px}
+  .mini-page{width:120px;height:56px;border-radius:var(--r2);background:var(--bg);color:var(--fg);border:1px solid var(--line2);display:grid;place-items:center;font-weight:700}
+  .mini-light{padding:10px 14px;border-radius:var(--r2)}
+  .mini-toast{position:static;transform:none;display:inline-block}
+  .demo input[type=text]{max-width:200px}
+  .out{display:flex;flex-direction:column;gap:8px;padding:16px}
+  .out textarea{font:11px/1.45 var(--mono);min-height:180px}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <div class="brand"><span class="mark"></span><h1>Rivatools</h1><span class="slash">/</span><input class="projname" value="tema v2 — prévia"></div>
-  <nav class="tabs"><button class="tab" aria-current="page">Componentes</button><button class="tab">Tokens</button><button class="tab">Uso</button></nav>
-  <button class="shine"><span>Exportar</span></button>
+  <div class="brand"><span class="mark"></span><h1>Rivatools</h1><span class="slash">/</span><input class="projname" value="tema v2 — paleta" aria-label="Nome"></div>
+  <nav class="tabs"><button class="tab" aria-current="page">Elementos</button><button class="tab">Tokens</button></nav>
+  <button class="shine" id="copyTop"><span>Copiar tokens</span></button>
 </header>
 
-<div class="wrap">
-<main class="demo">
+<div class="layout">
+  <aside class="card pal">
+    <h3>Paleta</h3>
+    <p class="hint">Mudar uma cor aqui muda todos os elementos ligados a ela.</p>
+    <div id="palList" class="props"></div>
+    <button id="addColor">+ Adicionar cor</button>
+  </aside>
 
-  <section class="card hero">
-    <div class="orbit"></div>
-    <span class="blob" style="background:var(--chip-lavender);right:120px;top:40px"></span>
-    <span class="blob" style="background:var(--chip-mint);right:30px;top:200px;width:80px;height:80px"></span>
-    <span class="eyebrow">Tema compartilhado · v2</span>
-    <h2 class="display">Ferramentas<br>que se movem</h2>
-    <div class="row">
-      <div class="ratios"><span>9:16</span><span>3:4</span><span class="on">4:5</span><span>1:1</span><span>4:3</span><span>16:9</span></div>
-      <span class="tag mint">Feed · 4:5</span><span class="tag butter">Reels</span>
-    </div>
-    <p class="hint">Mesma base de componentes do v1, com a cara do TTM: Poppins, cantos suaves, chips pastel com texto escuro.</p>
-  </section>
-
-  <section class="card">
-    <h2>Paleta</h2>
-    <div class="sw">
-      <i style="background:var(--p-purple)" title="#6531DE"></i><i style="background:var(--p-mint)" title="#71E89B"></i><i style="background:var(--p-cream)" title="#F2D7C3"></i><i style="background:var(--p-slate)" title="#3B374C"></i><i style="background:var(--p-moss)" title="#2B342B"></i>
-      <i style="background:var(--chip-lavender)"></i><i style="background:var(--chip-mint)"></i><i style="background:var(--chip-butter)"></i>
-    </div>
-    <p class="hint">Roxo = ação principal · Menta = CTA/export · Creme = texto e seções claras · Verde-escuro/ardósia = superfícies.</p>
-  </section>
-
-  <section class="card">
-    <h2>Botões</h2>
-    <div class="row"><button class="primary">Primário</button><button class="secondary">Secundário</button><button class="pastel">Pastel</button><button>Padrão</button><button class="ghost">Ghost</button><button disabled>Off</button></div>
-    <p class="hint">Estado de hover (fixo, para comparar):</p>
-    <div class="hoverdemo"><button class="primary hover">Primário</button><button class="secondary hover">Secundário</button><button class="pastel hover">Pastel</button><button class="hover">Padrão</button></div>
-    <div class="row"><button class="seg" aria-pressed="true">9:16</button><button class="seg">1:1</button><button class="seg">16:9</button><span class="tsep"></span><button class="seg ib">＋</button></div>
-    <div class="row"><span class="tag">tag</span><span class="tag accent">accent</span><span class="tag mint">mint</span><span class="tag butter">butter</span><span class="tag ok">ok</span><span class="tag warn">warn</span><span class="kbd">⌘K</span></div>
-  </section>
-
-  <section class="card">
-    <h2>Campos</h2>
-    <div class="fields">
-      <div class="f"><label>Título</label><input type="text" id="f1" value="Novo estudo aponta…"></div>
-      <div class="f"><label>Fonte</label><select id="f2"><option>NEJM</option><option>Lancet</option></select></div>
-      <div class="f full"><label>Texto</label><textarea id="f3" rows="2">Texto livre.</textarea></div>
-      <div class="f"><label>Cor</label><input type="color" id="f4" value="#6531DE"></div>
-      <div class="f"><label>Tamanho <output>42</output></label><input type="range" id="f5" value="42"></div>
-    </div>
-    <label class="check"><input type="checkbox" id="f6" checked> Opção marcada</label>
-    <p class="status ok">Pronto para exportar.</p>
-  </section>
-
-  <section class="card">
-    <h2>Upload e progresso</h2>
-    <div class="drop slim"><span class="dropicon"></span><strong>Solte o vídeo aqui</strong><span>ou clique para escolher</span></div>
-    <div class="bar"><i style="width:62%"></i></div>
-    <p class="hint busy">Processando…</p>
-    <details class="capsec" open><summary>Seção recolhível</summary><p class="quote">Citação ou dica dentro de uma seção.</p></details>
-  </section>
-
-  <section class="light card" style="grid-column:1/-1">
-    <span class="eyebrow" style="color:#5c524a">Como funciona</span>
-    <h2>Da ideia ao post. Em minutos.</h2>
-    <div class="steps">
-      <div><span class="step">1</span><b>Solte o material</b><span class="muted">Vídeo, texto ou imagem.</span></div>
-      <div><span class="step butter">2</span><b>Monte</b><span class="muted">Cortes, legendas, lettering.</span></div>
-      <div><span class="step dark">3</span><b>Publique</b><span class="muted">Exporte e compartilhe.</span></div>
-    </div>
-    <div class="row"><button class="pastel">Ver como funciona</button><button>Saiba mais</button></div>
-  </section>
-
-</main>
-
-<aside class="card tokens">
-  <h3>Ajustar ao vivo</h3>
-  <p class="hint">Mude e veja na hora. Depois, copie os tokens para o <code>v2/tokens.css</code>.</p>
-  <details class="capsec" open><summary>Superfícies e texto</summary>
-  <div class="tk"><span>Fundo (--bg)</span><input type="color" data-var="--bg" value="#171a17"></div>
-  <div class="tk"><span>Superfície (--s1)</span><input type="color" data-var="--s1" value="#2B342B"></div>
-  <div class="tk"><span>Superfície 2 (--s2)</span><input type="color" data-var="--s2" value="#333d33"></div>
-  <div class="tk"><span>Hover (--s3)</span><input type="color" data-var="--s3" value="#3B374C"></div>
-  <div class="tk"><span>Texto (--fg)</span><input type="color" data-var="--fg" value="#F2D7C3"></div>
-  <div class="tk"><span>Texto secundário (--muted)</span><input type="color" data-var="--muted" value="#bfae9e"></div>
-  <div class="tk"><span>Bordas (--line2)</span><input type="color" data-var="--line2" data-alpha=".18" value="#F2D7C3"></div>
-  </details>
-  <details class="capsec" open><summary>Cores principais</summary>
-  <div class="tk"><span>Principal (--accent)</span><input type="color" data-var="--accent" data-rgb="--accent-rgb" value="#6531DE"></div>
-  <div class="tk"><span>Secundária (--accent-b)</span><input type="color" data-var="--accent-b" data-rgb="--accent-b-rgb" value="#71E89B"></div>
-  <div class="tk"><span>Chip lavanda</span><input type="color" data-var="--chip-lavender" value="#cdb8ff"></div>
-  <div class="tk"><span>Chip menta</span><input type="color" data-var="--chip-mint" value="#a9f0c4"></div>
-  <div class="tk"><span>Chip amarelo</span><input type="color" data-var="--chip-butter" value="#f4c95d"></div>
-  <div class="tk"><span>Texto sobre chips (--chip-ink)</span><input type="color" data-var="--chip-ink" value="#1b1d1b"></div>
-  </details>
-  <details class="capsec" open><summary>Botão primário</summary>
-  <div class="tk"><span>Fundo</span><input type="color" data-var="--primary-bg" value="#6531DE"></div>
-  <div class="tk"><span>Texto</span><input type="color" data-var="--primary-fg" value="#F2D7C3"></div>
-  <div class="tk"><span>Fundo no hover</span><input type="color" data-var="--primary-hover-bg" value="#7d4ff0"></div>
-  <div class="tk"><span>Texto no hover</span><input type="color" data-var="--primary-hover-fg" value="#ffffff"></div>
-  </details>
-  <details class="capsec" open><summary>Botão secundário</summary>
-  <div class="tk"><span>Fundo</span><input type="color" data-var="--secondary-bg" value="#71E89B"></div>
-  <div class="tk"><span>Texto</span><input type="color" data-var="--secondary-fg" value="#171a17"></div>
-  <div class="tk"><span>Fundo no hover</span><input type="color" data-var="--secondary-hover-bg" value="#8ff0b0"></div>
-  <div class="tk"><span>Texto no hover</span><input type="color" data-var="--secondary-hover-fg" value="#0b120d"></div>
-  </details>
-  <details class="capsec"><summary>Botão pastel</summary>
-  <div class="tk"><span>Fundo</span><input type="color" data-var="--pastel-bg" value="#cdb8ff"></div>
-  <div class="tk"><span>Texto</span><input type="color" data-var="--pastel-fg" value="#1b1d1b"></div>
-  <div class="tk"><span>Fundo no hover</span><input type="color" data-var="--pastel-hover-bg" value="#dccbff"></div>
-  <div class="tk"><span>Texto no hover</span><input type="color" data-var="--pastel-hover-fg" value="#1b1d1b"></div>
-  </details>
-  <details class="capsec"><summary>Botão padrão / ghost</summary>
-  <div class="tk"><span>Fundo</span><input type="color" data-var="--btn-bg" value="#333d33"></div>
-  <div class="tk"><span>Texto</span><input type="color" data-var="--btn-fg" value="#F2D7C3"></div>
-  <div class="tk"><span>Fundo no hover</span><input type="color" data-var="--btn-hover-bg" value="#3B374C"></div>
-  <div class="tk"><span>Texto no hover</span><input type="color" data-var="--btn-hover-fg" value="#F2D7C3"></div>
-  <div class="tk"><span>Borda no hover</span><input type="color" data-var="--btn-hover-line" value="#F2D7C3"></div>
-  </details>
-  <details class="capsec"><summary>Forma</summary>
-  <div class="f"><label>Raio dos botões <output id="ro">8</output>px</label><input type="range" id="radius" min="0" max="30" value="8"></div>
-  <div class="f"><label>Raio dos cards <output id="ro2">14</output>px</label><input type="range" id="radius2" min="0" max="34" value="14"></div>
-  </details>
-  <textarea id="out" readonly></textarea>
-  <button class="secondary" id="copy">Copiar tokens</button>
-</aside>
+  <main class="list">
+    <div id="els" class="list"></div>
+    <section class="card out">
+      <h3>Tokens gerados</h3>
+      <p class="hint">Cole no <code>v2/tokens.css</code> (ou me mande e eu aplico em todos os sites).</p>
+      <textarea id="out" readonly aria-label="Tokens"></textarea>
+      <div class="row"><button class="secondary" id="copy">Copiar tokens</button><button id="reset">Restaurar padrão</button></div>
+    </section>
+  </main>
 </div>
 
 <div class="toast" data-kind="ok" id="toast" hidden>Copiado</div>
 
 <script>
-const root=document.documentElement, out=document.getElementById('out');
-const hexToRgb=h=>{const n=parseInt(h.slice(1),16);return `${n>>16&255},${n>>8&255},${n&255}`};
-const val=i=>i.dataset.alpha?`rgba(${hexToRgb(i.value)},${i.dataset.alpha})`:i.value;
-function dump(){
-  const vars={};document.querySelectorAll('[data-var]').forEach(i=>{vars[i.dataset.var]=val(i);if(i.dataset.rgb)vars[i.dataset.rgb]=hexToRgb(i.value)});
-  vars['--r-btn']=document.getElementById('radius').value+'px';vars['--r']=document.getElementById('radius2').value+'px';
-  out.value=':root{\n'+Object.entries(vars).map(([k,v])=>`  ${k}:${v};`).join('\n')+'\n}';
+const DEFAULT = {
+  pal: [
+    { name: 'Principal', hex: '#693CDE' },
+    { name: 'Secundária', hex: '#74E883' },
+    { name: 'Branco', hex: '#F4F4FF' },
+    { name: 'Roxo escuro', hex: '#3A364C' },
+    { name: 'Preto', hex: '#080808' },
+  ],
+  // token -> índice na paleta (0-based)
+  map: {
+    '--bg': 4, '--fg': 2, '--s1': 3, '--s2': 4, '--s3': 3, '--line-base': 2, '--accent': 0, '--accent-b': 1,
+    '--primary-bg': 0, '--primary-fg': 2, '--primary-hover-bg': 2, '--primary-hover-fg': 0,
+    '--secondary-bg': 1, '--secondary-fg': 4, '--secondary-hover-bg': 2, '--secondary-hover-fg': 4,
+    '--btn-bg': 3, '--btn-fg': 2, '--btn-hover-bg': 2, '--btn-hover-fg': 4,
+    '--tab-on-bg': 1, '--tab-on-fg': 4, '--field-bg': 4, '--field-fg': 2, '--focus': 1,
+    '--tag-bg': 0, '--tag-fg': 2, '--toast-bg': 2, '--toast-fg': 4, '--light-bg': 2, '--light-fg': 4,
+  },
+};
+
+const ELEMENTS = [
+  { name: 'Página', demo: '<div class="mini-page">Aa</div>', props: [['Fundo', '--bg'], ['Texto', '--fg']] },
+  { name: 'Card / painel', demo: '<div class="mini-card">Card</div>', props: [['Fundo', '--s1'], ['Bordas', '--line-base']] },
+  { name: 'Superfícies internas', demo: '<div class="mini-card" style="background:var(--s2)">Área</div><div class="mini-card" style="background:var(--s3)">Hover</div>', props: [['Área interna', '--s2'], ['Hover de lista', '--s3']] },
+  { name: 'Botão primário', demo: '<button class="primary">Primário</button><button class="primary hover">Hover</button>', props: [['Fundo', '--primary-bg'], ['Texto', '--primary-fg'], ['Fundo no hover', '--primary-hover-bg'], ['Texto no hover', '--primary-hover-fg']] },
+  { name: 'Botão secundário', demo: '<button class="secondary">Secundário</button><button class="secondary hover">Hover</button>', props: [['Fundo', '--secondary-bg'], ['Texto', '--secondary-fg'], ['Fundo no hover', '--secondary-hover-bg'], ['Texto no hover', '--secondary-hover-fg']] },
+  { name: 'Botão padrão', demo: '<button>Padrão</button><button class="hover">Hover</button><button class="ghost">Ghost</button>', props: [['Fundo', '--btn-bg'], ['Texto', '--btn-fg'], ['Fundo no hover', '--btn-hover-bg'], ['Texto no hover', '--btn-hover-fg']] },
+  { name: 'Aba / seleção ativa', demo: '<div class="tabs"><button class="tab" aria-current="page">Ativa</button><button class="tab">Outra</button></div><button class="seg" aria-pressed="true">9:16</button><button class="seg">1:1</button>', props: [['Fundo', '--tab-on-bg'], ['Texto', '--tab-on-fg']] },
+  { name: 'Campo', demo: '<input type="text" value="Texto digitado" aria-label="Exemplo de campo">', props: [['Fundo', '--field-bg'], ['Texto', '--field-fg'], ['Foco', '--focus']] },
+  { name: 'Tag / etiqueta', demo: '<span class="tag accent" style="margin:0">Feed · 4:5</span><span class="step">1</span>', props: [['Fundo', '--tag-bg'], ['Texto', '--tag-fg']] },
+  { name: 'Destaques', demo: '<div style="width:180px"><div class="bar"><i style="width:62%"></i></div></div><input type="checkbox" checked aria-label="Exemplo"><a href="#">link</a>', props: [['Principal', '--accent'], ['Secundário', '--accent-b']] },
+  { name: 'Aviso (toast)', demo: '<span class="toast mini-toast">Arquivo salvo</span>', props: [['Fundo', '--toast-bg'], ['Texto', '--toast-fg']] },
+  { name: 'Seção clara', demo: '<div class="light mini-light"><b>Como funciona</b><br><span class="muted">Bloco de destaque</span></div>', props: [['Fundo', '--light-bg'], ['Texto', '--light-fg']] },
+];
+
+let state = JSON.parse(JSON.stringify(DEFAULT));
+const root = document.documentElement;
+const $ = id => document.getElementById(id);
+
+function apply() {
+  for (let i = 1; i <= 20; i++) root.style.removeProperty('--pal-' + i);
+  state.pal.forEach((c, i) => root.style.setProperty('--pal-' + (i + 1), c.hex));
+  for (const [tok, idx] of Object.entries(state.map)) root.style.setProperty(tok, `var(--pal-${(idx < state.pal.length ? idx : 0) + 1})`);
+  renderOut();
+  window.claude?.hot?.snapshot?.(() => state);
 }
-document.querySelectorAll('[data-var]').forEach(i=>i.addEventListener('input',()=>{root.style.setProperty(i.dataset.var,val(i));if(i.dataset.rgb)root.style.setProperty(i.dataset.rgb,hexToRgb(i.value));dump()}));
-document.getElementById('radius').addEventListener('input',e=>{root.style.setProperty('--r-btn',e.target.value+'px');document.getElementById('ro').textContent=e.target.value;dump()});
-document.getElementById('radius2').addEventListener('input',e=>{root.style.setProperty('--r',e.target.value+'px');root.style.setProperty('--r2',Math.round(e.target.value*.7)+'px');document.getElementById('ro2').textContent=e.target.value;dump()});
-document.getElementById('copy').addEventListener('click',()=>{navigator.clipboard?.writeText(out.value).then(()=>{const t=document.getElementById('toast');t.hidden=false;setTimeout(()=>t.hidden=true,1500)}).catch(()=>{out.select()})});
-dump();
+
+function renderPalette() {
+  const box = $('palList'); box.innerHTML = '';
+  state.pal.forEach((c, i) => {
+    const row = document.createElement('div'); row.className = 'pc';
+    row.innerHTML = `<input type="color" value="${c.hex}" aria-label="Cor ${i + 1}">
+      <input type="text" value="${c.name}" aria-label="Nome da cor ${i + 1}">
+      ${i >= 5 ? '<button class="x ghost" title="Remover">×</button>' : '<span></span>'}
+      <span class="hex">--pal-${i + 1} · ${c.hex.toUpperCase()}</span>`;
+    const [col, name] = row.querySelectorAll('input');
+    col.addEventListener('input', () => { c.hex = col.value; row.querySelector('.hex').textContent = `--pal-${i + 1} · ${c.hex.toUpperCase()}`; apply(); });
+    name.addEventListener('input', () => { c.name = name.value; renderElements(); renderOut(); });
+    row.querySelector('.x')?.addEventListener('click', () => {
+      state.pal.splice(i, 1);
+      for (const k in state.map) { if (state.map[k] === i) state.map[k] = 0; else if (state.map[k] > i) state.map[k]--; }
+      renderAll();
+    });
+    box.appendChild(row);
+  });
+}
+
+function renderElements() {
+  const box = $('els'); box.innerHTML = '';
+  for (const el of ELEMENTS) {
+    const card = document.createElement('section'); card.className = 'card el';
+    card.innerHTML = `<div><b>${el.name}</b><div class="demo">${el.demo}</div></div><div class="props"></div>`;
+    const props = card.querySelector('.props');
+    for (const [label, tok] of el.props) {
+      const p = document.createElement('div'); p.className = 'prop';
+      p.innerHTML = `<span>${label}</span><div class="sws" role="radiogroup" aria-label="${el.name}: ${label}"></div>`;
+      const sws = p.querySelector('.sws');
+      state.pal.forEach((c, i) => {
+        const b = document.createElement('button');
+        b.className = 'sw'; b.style.background = `var(--pal-${i + 1})`; b.title = c.name;
+        b.setAttribute('aria-label', c.name); b.setAttribute('aria-pressed', state.map[tok] === i);
+        b.addEventListener('click', () => {
+          state.map[tok] = i;
+          sws.querySelectorAll('.sw').forEach((s, j) => s.setAttribute('aria-pressed', j === i));
+          apply();
+        });
+        sws.appendChild(b);
+      });
+      props.appendChild(p);
+    }
+    box.appendChild(card);
+  }
+  box.querySelectorAll('.demo a').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+}
+
+function renderOut() {
+  const lines = [':root{', '  /* paleta */'];
+  state.pal.forEach((c, i) => lines.push(`  --pal-${i + 1}:${c.hex.toUpperCase()};  /* ${c.name} */`));
+  lines.push('', '  /* elementos → paleta */');
+  for (const [tok, idx] of Object.entries(state.map)) lines.push(`  ${tok}:var(--pal-${idx + 1});`);
+  lines.push('}');
+  $('out').value = lines.join('\n');
+}
+
+function renderAll() { renderPalette(); renderElements(); apply(); }
+
+$('addColor').addEventListener('click', () => {
+  state.pal.push({ name: 'Cor ' + (state.pal.length + 1), hex: '#888888' });
+  renderAll();
+});
+$('reset').addEventListener('click', () => { state = JSON.parse(JSON.stringify(DEFAULT)); renderAll(); });
+function copy() {
+  navigator.clipboard?.writeText($('out').value).then(() => {
+    const t = $('toast'); t.hidden = false; setTimeout(() => t.hidden = true, 1500);
+  }).catch(() => $('out').select());
+}
+$('copy').addEventListener('click', copy);
+$('copyTop').addEventListener('click', copy);
+
+function start(saved) {
+  if (saved && Array.isArray(saved.pal) && saved.map) state = saved;
+  renderAll();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
